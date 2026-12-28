@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>바다를 지킨 이순신</title>
+<meta name="claude:search" content="5~6세 아이와 함께 넘겨 보는 이순신 장군 그림책. 장면마다 큰 그림과 짧은 글이 있고, 읽어 주기, 거북선 눌러 보기, 활쏘기, 학익진 펼치기, 배 세기, 짧은 만화 영상, 색칠, 퀴즈가 들어 있다. 청록색 바다와 붉은색의 밝은 그림. 어린이 위인 동화, 인터랙티브 그림책.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17323b;--sea:#0f6f80;--deep:#0a4656;--red:#d63e29;--sun:#ffc93c;--paper:#fff7e4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:18px/1.6 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;flex-direction:column;overflow:hidden;word-break:keep-all}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+#book{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+#book::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);height:100%;background:var(--c,var(--paper));overflow:hidden}
+.pic{position:relative;overflow:hidden;min-height:0}
+.pic>svg{display:block;width:100%;height:100%}
+.txt{padding:clamp(18px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:.7em;overflow-y:auto;font-size:clamp(20px,1.75vw,27px);line-height:1.6}
+.txt>*{flex:none}
+.txt.dark{color:#fff}
+h1,h2{font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,66px)}h2{font-size:clamp(30px,3vw,44px)}
+p{margin:0}
+.now{background:var(--sun);color:var(--ink);box-shadow:0 0 0 6px var(--sun);border-radius:4px}
+.ask{color:var(--red);font-size:.92em}.dark .ask{color:var(--sun)}
+.say{min-height:3.3em;background:#fff;color:var(--ink);border-radius:20px;padding:.5em .8em;font-size:.9em;display:flex;align-items:center}
+.go{align-self:flex-start;background:var(--red);color:#fff;border-radius:99px;padding:.45em 1.2em;min-height:56px;font-size:1em;box-shadow:0 5px 0 #98281a}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #98281a}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--deep);color:#fff}
+nav button{background:var(--sun);color:var(--ink);border-radius:99px;min-width:64px;min-height:52px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:19px}
+nav button[disabled]{opacity:.3;cursor:default}
+nav svg{width:26px;height:26px;flex:none}
+#read{background:#fff}#num{min-width:4em;text-align:center}
+.mid{display:flex;align-items:center;gap:6px}
+@media(max-width:480px){.quiz .txt{padding-top:70px!important}}#rate{position:fixed;top:12px;right:12px;z-index:4;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:var(--ink);font-size:18px;box-shadow:0 3px 0 #0003}
+.hot,[data-count],[data-paint]{cursor:pointer}
+g:focus:not(:focus-visible),path:focus:not(:focus-visible){outline:none}
+.hot:focus-visible,[data-count]:focus-visible,[data-paint]:focus-visible{outline-offset:0}
+.pop{animation:pop .5s}
+.pop,.bob,.ring{transform-box:fill-box;transform-origin:center}
+@keyframes pop{40%{transform:scale(1.07) rotate(-1.5deg)}}
+.on .bob{animation:bob 3.4s ease-in-out infinite alternate}.on .bob.b{animation-duration:4.3s}
+@keyframes bob{from{transform:translateY(-5px) rotate(-.8deg)}to{transform:translateY(7px) rotate(.8deg)}}
+.on .sway{animation:sway 5s ease-in-out infinite alternate}.on .s1{animation-duration:6.5s;animation-direction:alternate-reverse}.on .s2{animation-duration:4.2s}
+@keyframes sway{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+.on .ring{animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+.mv{transition:transform 1.8s cubic-bezier(.4,0,.2,1)}
+.tag text{font-size:26px;fill:#fff}
+video{width:100%;height:100%;object-fit:contain;background:#07323e;display:block}
+.pal{display:flex;flex-wrap:wrap;gap:12px}
+.pal button{width:54px;height:54px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 0 #0004}
+.pal button[aria-pressed=true]{border-color:var(--ink);transform:scale(1.12)}
+.quiz{grid-template-columns:minmax(0,1fr)}
+.quiz .txt{max-width:1000px;width:100%;margin:auto;max-height:100%;justify-content:flex-start}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
+.opts button{background:#fff;border-radius:24px;padding:10px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:4px;border:6px solid #fff;font-size:.9em;line-height:1.25}
+.opts svg{width:100%;height:clamp(90px,24vh,210px)}
+.opts .yes{border-color:#3f9b63;background:#e2f5e6}.opts .no{opacity:.45}
+.adult{display:block;overflow-y:auto;font:17px/1.7 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.adult>div{max-width:1080px;margin:auto;padding:clamp(24px,4vw,56px) clamp(16px,4vw,48px)}
+.adult h2,.adult h3{font-family:Jua,sans-serif;font-weight:400}.adult h3{font-size:24px;margin:1.6em 0 .4em;line-height:1.25}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.adult ul{padding-left:1.1em;margin:0}.adult li{margin:.45em 0}
+.adult a{color:#0b5c6c;text-underline-offset:3px;overflow-wrap:anywhere}
+.vid{list-style:none;padding:0!important}.vid a{display:flex;gap:12px;align-items:center;min-height:52px;font-family:Jua,sans-serif;font-size:18px;line-height:1.35;text-decoration:none;border-bottom:2px solid #0b5c6c33;padding:8px 0}
+.vid svg{width:36px;height:36px;flex:none}
+small{font-size:15px}
+@media(orientation:portrait),(max-width:640px){
+ .page:not(.quiz):not(.adult){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .pic{aspect-ratio:5/4;max-height:56vh;width:100%}
+ .txt{justify-content:flex-start;font-size:clamp(20px,3.3vw,28px);padding:18px 20px;gap:.55em}
+ .film .pic{aspect-ratio:16/9}
+ .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){nav{padding:8px 10px}nav button{min-width:54px;padding:0 14px;font-size:17px}#num{min-width:3.2em;font-size:16px}.opts{grid-template-columns:minmax(0,1fr)}.opts button{flex-direction:row;padding:6px 14px;gap:14px}.opts svg{width:120px;height:84px;flex:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="book" tabindex="-1" aria-label="그림책"></main>
+<nav aria-label="책장 넘기기">
+ <button id="prev" aria-label="앞 장"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <div class="mid"><button id="read"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q6 7 0 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>읽어 주기</span></button><span id="num" aria-live="polite"></span></div>
+ <button id="next" aria-label="다음 장"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</nav>
+<script src="art.js"></script>
+<script src="voice.js"></script>
+<script>
+{
+const A = Art, C = A.C, $ = s => document.querySelector(s);
+const svg = (body, label, vb = '0 0 1000 800') => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="group" aria-label="${label}">${body}</svg>`;
+const bob = (s, b = '') => `<g class="bob ${b}">${s}</g>`;
+const SEA = ['#2fa3ac','#1b8797','#0f6f80','#0c5b6d'];
+const ground = (y, a, b) => `<path d="M-10,${y}Q260,${y-46} 520,${y-8}T1010,${y-20}V810H-10Z" fill="${a}"/><path d="M-10,${y+110}Q300,${y+60} 620,${y+100}T1010,${y+80}V810H-10Z" fill="${b}"/>`;
+const bow = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0,-58Q44,-30 34,0Q44,30 0,58" fill="none" stroke="${C.wood2}" stroke-width="9" stroke-linecap="round"/><path d="M0,-58L-14,0L0,58" fill="none" stroke="#fff" stroke-width="3"/></g>`;
+const arrow = (x, y, id = '') => `<g ${id} transform="translate(${x} ${y})"><path d="M-50,0H46" stroke="${C.wood3}" stroke-width="7" stroke-linecap="round"/><path d="M44,-10L66,0L44,10Z" fill="#55606b"/><path d="M-54,-11l16,11l-16,11l-10,-11Z" fill="${C.red}"/></g>`;
+const TONE = {'#ffd9b8':'#7fa595','#f3bd95':'#5f8577','#e2452f':'#6d9484','#b92f22':'#4b6d61','#ffc93c':'#8fb3a4','#e59a1c':'#43635a','#33415c':'#55796c','#232e45':'#43635a','#3a3238':'#35524a','#ff9d86':'#76998b','#3b2b26':'#35524a','#2b1e1b':'#2c453e','#c9b36a':'#8fb3a4','#8d7a3c':'#43635a','#3f9b63':'#6d9484','#2c7a4c':'#4b6d61','#6fc08c':'#8fb3a4','#dfe7ea':'#9fc0b2','#b9733a':'#5f8577','#8d5128':'#4b6d61','#d99a5b':'#8fb3a4','#cf8b4b':'#7fa595','#fff':'#a9c7ba','#2b2a33':'#2c453e'};
+const bronze = s => s.replace(/"(#[0-9a-f]{3,6})"/g, (m, c) => TONE[c] ? `"${TONE[c]}"` : m);
+const rnd = k => { const v = Math.sin(k*127.1 + 11.7)*43758.5453; return v - Math.floor(v); };
+const hanok = (x,y,s) => A.house(x,y,s,1);
+
+/* ---------- 장면 ---------- */
+const scene = {
+cover: () => A.grad('#ffd76a','#ff9d63',1000,800) + `<circle cx="500" cy="290" r="190" fill="#fff0b8"/>` + A.cloud(150,150,1.1,'#fff3da') + A.cloud(850,210,1.2,'#fff3da') +
+  A.isle(-60,480,420,150,'#5b9a9a','#4a8489') + A.isle(700,480,380,120,'#5b9a9a','#4a8489') + A.gull(260,250,1.1) + A.gull(330,205,.8) + A.gull(770,120,.9) + A.sea(470,SEA.slice(0,2)) +
+  bob(A.person({x:440,y:455,s:1.25,look:'yi',coat:C.red,coat2:C.red2,L:[-52,-50],R:[70,-150],extra:`<path d="M70,-162L112,-262" stroke="#eef4f6" stroke-width="9" stroke-linecap="round"/><path d="M58,-164l26,10" stroke="${C.gold}" stroke-width="9" stroke-linecap="round"/>`}) + A.turtle({x:455,y:640,s:1.18,smoke:.25})) + `<g class="sway">${A.wave(676,'#0f6f80',16,170)}</g><g class="sway s1">${A.wave(735,'#0c5b6d',18,200)}</g>`,
+boy: () => A.grad('#8fd3ea','#dff4e6',1000,800) + A.cloud(230,120,1) + A.cloud(740,90,1.2) + A.isle(-80,430,560,210,'#8cc7a2','#74b48e') + A.isle(430,430,660,170,'#8cc7a2','#74b48e') + ground(430,'#a6d56e','#8cc557') +
+  A.house(200,470,1.15) + hanok(800,455,1.05) + A.pine(500,450,1.05) + `<ellipse cx="500" cy="690" rx="350" ry="46" fill="#6fae45"/>` +
+  A.person({x:285,y:680,s:1.12,look:'girl',coat:'#f08a9b',coat2:'#d86f82',L:[-56,-80],R:[52,-132],face:'happy'}) +
+  A.person({x:500,y:700,s:1.42,look:'boy',coat:C.blue,coat2:C.blue2,L:[-60,-92],R:[72,-100],face:'happy',extra:bow(76,-100,1)+`<g transform="translate(66 -100) scale(.8)">${arrow(0,0)}</g>`}) +
+  A.person({x:725,y:680,s:1.12,look:'boy',coat:C.gold,coat2:C.gold2,L:[-58,-120],R:[60,-60],face:'happy',extra:`<path d="M-60,-104L-72,-190" stroke="${C.wood2}" stroke-width="9" stroke-linecap="round"/>`}),
+fall: () => A.grad('#a9dcec','#f7efc9',1000,800) + A.cloud(700,110,1.1) + A.isle(300,420,800,190,'#9ccfaa','#83bd94') + ground(430,'#b7d977','#e3c481') +
+  `<path d="M130,480Q170,300 120,110L176,120Q190,320 196,480Z" fill="#8a5a38"/><ellipse cx="60" cy="70" rx="150" ry="80" fill="#4a9a57"/><ellipse cx="250" cy="66" rx="150" ry="76" fill="#4a9a57"/><ellipse cx="155" cy="50" rx="170" ry="84" fill="#63b06a"/><g fill="none" stroke-linecap="round">${[-70,-40,-10,20,50,80,112,200,232,262,292,322,352,384].map((x,i)=>`<path d="M${x},90q${i%2?12:-8},${110+(i*37)%70} ${i%3*6-6},${230+(i*53)%120}" stroke="${i%2?'#63b06a':'#3f8c4d'}" stroke-width="7"/>${[0,1,2,3,4,5].map(k=>`<path d="M${x+(i%2?5:-3)},${130+k*30}l${k%2?14:-14},15" stroke="${i%2?'#7cc47f':'#4a9a57'}" stroke-width="7"/>`).join('')}`).join('')}</g>` +
+  A.horse({x:715,y:560,s:1.25,rot:-4}) + A.puff(560,650,52,'#f3e3ba',.95) + A.puff(300,680,44,'#f3e3ba',.95) + `<ellipse cx="430" cy="716" rx="170" ry="24" fill="#c7a45f"/>` +
+  A.person({x:430,y:712,s:1.55,look:'yi',young:1,coat:C.blue,coat2:C.blue2,L:[-62,-60],R:[64,-70],face:'ouch',extra:`<path d="M6,-44L52,-38L54,-14L8,-10Z" fill="#fff"/><path d="M8,-38L52,-28M8,-26L53,-18" stroke="#4a9a57" stroke-width="7" stroke-linecap="round"/><path d="M44,-24l18,12M44,-24l20,-8" stroke="#63b06a" stroke-width="6" stroke-linecap="round"/><path d="M-64,-196l-16,-16M-40,-214l-6,-22M60,-200l8,-10" stroke="${C.red}" stroke-width="7" stroke-linecap="round"/>`}),
+archery: () => A.grad('#8fd3ea','#fdf3cf',1000,800) + A.cloud(320,130,1.1) + A.isle(-40,420,600,180,'#8cc7a2','#74b48e') + A.isle(420,420,700,140,'#8cc7a2','#74b48e') + ground(420,'#a6d56e','#8cc557') + A.pine(640,430,1) + hanok(420,440,.8) +
+  `<path d="M770,690L800,470M900,690L870,470" stroke="${C.wood2}" stroke-width="14"/><ellipse cx="835" cy="480" rx="86" ry="112" fill="#fff"/><ellipse cx="835" cy="480" rx="60" ry="80" fill="${C.blue}"/><ellipse cx="835" cy="480" rx="34" ry="46" fill="${C.red}"/><g id="stuck"></g>` +
+  `<ellipse cx="270" cy="716" rx="170" ry="24" fill="#6fae45"/>` + A.person({x:270,y:712,s:1.65,look:'yi',young:1,coat:C.blue,coat2:C.blue2,L:[-20,-86],R:[84,-104],face:'smile',extra:bow(90,-104,1.15)}) + arrow(410,540,'id="arrow"') + `<g id="cheer" opacity="0"><g transform="translate(-50 0)"><path d="M700,170h270q24,0 24,24v60q0,24 -24,24h-90l-30,34l-6,-34h-144q-24,0 -24,-24v-60q0,-24 24,-24Z" fill="#fff"/><text x="835" y="240" text-anchor="middle" font-size="50" font-family="Jua" fill="${C.red}">명중!</text></g></g>`,
+turtle: () => A.grad('#8fd6ea','#e3f6ee',1000,800) + A.cloud(200,130,1.2) + A.cloud(760,90,1) + A.isle(-60,430,480,170,'#79b99a','#63a686') + A.isle(560,430,520,130,'#79b99a','#63a686') + A.gull(560,170) + A.sea(420,SEA.slice(0,2)) + bob(A.turtle({x:440,y:600,s:1.45,hot:1,smoke:.2})) +
+  `<g pointer-events="none">${[[440,330],[812,452],[440,488],[330,675]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle class="ring" r="30" fill="none" stroke="#fff" stroke-width="8"/><circle r="13" fill="${C.gold}" stroke="#fff" stroke-width="5"/></g>`).join('')}</g><g class="sway s1">${A.wave(716,'#0c5b6d',16,180)}</g>`,
+war: () => A.grad('#59617f','#e7a58b',1000,800) + A.cloud(230,130,1.3,'#767c98') + A.cloud(700,90,1.5,'#6b7290') + A.isle(-60,400,360,100,'#6a6f8b','#5a5f7c') +
+  [[90,398],[170,404],[250,398],[330,406],[410,399],[490,405],[570,398],[650,406],[730,399],[810,405],[890,398]].map(([x,y])=>A.mini(x,y,1)).join('') + A.sea(396,['#4b8492','#2f6f80']) +
+  bob(A.foe({x:230,y:520,s:.72}),'b') + bob(A.foe({x:500,y:500,s:.68})) + bob(A.foe({x:770,y:522,s:.74}),'b') + `<g class="sway">${A.wave(560,'#1d6071',14,170)}</g>` +
+  `<path d="M-10,680Q240,600 520,640T1010,620V810H-10Z" fill="#d9b878"/><path d="M-10,740Q300,690 1010,720V810H-10Z" fill="#c39d5a"/>` +
+  A.person({x:215,y:760,s:1.05,look:'girl',coat:'#f08a9b',coat2:'#d86f82',L:[-40,-90],R:[40,-90],face:'worry'}) + A.person({x:345,y:770,s:1.12,look:'none',coat:'#f6f0e2',coat2:'#dcd2bb',L:[-50,-80],R:[46,-100],face:'worry'}) +
+  A.person({x:560,y:775,s:1.6,look:'yi',coat:C.red,coat2:C.red2,L:[-66,-82],R:[74,-128],extra:''}) + A.person({x:760,y:768,s:1.12,look:'soldier',L:[-54,-60],R:[56,-92],extra:`<path d="M58,20V-240" stroke="${C.wood2}" stroke-width="8"/><path d="M58,-238l-12,-26l12,-30l12,30Z" fill="#dfe7ea"/>`}),
+crane: () => A.grad('#2b9aa6','#0f6f80',1000,800) + [...Array(26)].map((_,i)=>`<path d="M${(i*173)%980},${60+(i*97)%720}q18,-14 36,0t36,0" fill="none" stroke="#5cbcc2" stroke-width="6" stroke-linecap="round"/>`).join('') + A.isle(-40,120,300,120,'#79b99a','#63a686') + A.isle(760,110,300,110,'#79b99a','#63a686') +
+  `<g id="wing" opacity="0" style="transition:opacity 1.2s"><path d="M500,690Q380,640 270,560Q130,450 60,250Q150,370 250,420Q360,480 440,560Q470,590 500,600Q530,590 560,560Q640,480 750,420Q850,370 940,250Q870,450 730,560Q620,640 500,690Z" fill="#fff" opacity=".9"/><path d="M60,250Q90,390 190,490L170,430ZM940,250Q910,390 810,490L830,430Z" fill="#2b2a33"/><path d="M480,610Q470,700 500,760Q530,700 520,610Z" fill="#fff"/><path d="M500,600Q488,560 500,530Q512,560 500,600Z" fill="#fff"/><circle cx="500" cy="524" r="17" fill="#fff"/><path d="M486,520Q500,500 514,520Z" fill="${C.red}"/><path d="M494,512L500,484L506,512Z" fill="${C.gold2}"/></g>` +
+  [[385,240],[500,205],[615,240],[440,345],[560,345],[500,290]].map(([x,y])=>A.mini(x,y,1.6)).join('') +
+  [-4,-3,-2,-1,0,1,2,3,4].map(i=>`<g class="mv" data-x="${500+i*104}" data-y="${620-Math.abs(i)**1.55*41}" style="transform:translate(${500+i*92}px,700px)">${i===0?A.turtle({s:.27}):A.mini(0,0,1.7,C.red,'#fff4dc')}</g>`).join(''),
+diary: () => A.grad('#152a55','#35508a',1000,800) + [...Array(34)].map((_,i)=>A.star(80+rnd(i)*840,70+rnd(i+60)*330,5+i%4*2)).join('') + `<circle cx="760" cy="150" r="74" fill="#ffeeb0"/><circle cx="738" cy="136" r="12" fill="#f4dc8c"/><circle cx="786" cy="172" r="17" fill="#f4dc8c"/>` + A.isle(-50,440,500,130,'#1f3a6b','#1a315d') + A.isle(560,440,500,110,'#1f3a6b','#1a315d') + A.sea(430,['#27568c','#1e4877']) +
+  `<path d="M0,0H70V800H0ZM930,0H1000V800H930Z" fill="#6b3a22"/><path d="M0,0H1000V54H0Z" fill="#7d4629"/><path d="M0,44H1000V60H0Z" fill="#59301c"/><path d="M-10,620H1010V810H-10Z" fill="#9b5c34"/><path d="M0,620H1000M0,690H1000M0,756H1000" stroke="#7d4629" stroke-width="7"/>` +
+  `<circle cx="720" cy="560" r="190" fill="#ffd76a" opacity=".16"/><circle cx="720" cy="560" r="110" fill="#ffd76a" opacity=".22"/>` +
+  A.person({x:440,y:730,s:1.95,look:'yi',robe:1,coat:'#f4ead2',coat2:'#dccda9',L:[-50,-56],R:[58,-62],face:'calm'}) +
+  `<path d="M260,650H790L820,690H230Z" fill="${C.wood}"/><path d="M230,690H820V712H230Z" fill="${C.wood2}"/><path d="M262,712h30v80h-30zM758,712h30v80h-30z" fill="${C.wood2}"/>` +
+  `<path d="M420,676L446,634Q510,622 552,636Q600,622 660,634L684,676Q610,662 552,676Q490,662 420,676Z" fill="#fff"/><path d="M552,636V676" stroke="#d9cdb0" stroke-width="4"/>${[0,1,2,3].map(i=>`<path d="M${466+i*20},${640+i}l-5,24M${580+i*20},${641-i}l5,24" stroke="#4b4354" stroke-width="4" stroke-dasharray="6 4"/>`).join('')}<path d="M560,652L588,572" stroke="${C.wood3}" stroke-width="8" stroke-linecap="round"/><path d="M553,664l4,-20l10,4Z" fill="#2b2a33"/>` +
+  `<path d="M706,650h36v-52h-36z" fill="#fff4dc"/><path d="M690,650h68l-8,14h-52z" fill="${C.gold2}"/><path class="bob" d="M724,596Q700,572 724,532Q748,572 724,596Z" fill="#ffb23c"/><path d="M724,594Q714,580 724,562Q734,580 724,594Z" fill="#fff3b8"/>` +
+  `<g><path d="M150,170q0,-54 60,-54h170q60,0 60,54v60q0,54 -60,54h-20l-2,40l-40,-40h-108q-60,0 -60,-54Z" fill="#fff"/><g transform="translate(262 276) scale(.62)"><g>${A.person({look:'none',coat:'#f08a9b',coat2:'#d86f82',L:[-46,-80],R:[46,-80],face:'smile',extra:`<ellipse cx="0" cy="-190" rx="20" ry="13" fill="#7a7480"/><path d="M-45,-140Q-48,-186 0,-188Q48,-186 45,-140Q30,-164 0,-163Q-30,-164 -45,-140Z" fill="#8c8692"/>`})}</g></g><path d="M372,238q-36,-26 -20,-48q12,-12 20,4q8,-16 20,-4q16,22 -20,48Z" fill="${C.red}"/></g>`,
+thirteen: () => A.grad('#f7c987','#fbe9c0',1000,800) + `<g class="sway s2">${A.wave(262,'#63bcc0',7,110)}</g>` + A.isle(-120,330,420,230,'#6aa58c','#548f78') + A.isle(720,330,420,230,'#6aa58c','#548f78') +
+  [...Array(44)].map((_,i)=>A.mini(195+(i%15)*44+(Math.floor(i/15)%2)*20,296+Math.floor(i/15)*30,.72)).join('') + `<g class="sway">${A.wave(376,'#2fa3ac',10,120)}</g><g class="sway s1">${A.wave(440,'#1b8797',14,150)}</g>` +
+  [[190,470,1],[500,452,1.15],[810,470,1]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="#bfe8ea" stroke-width="8" stroke-linecap="round"><path d="M-70,0Q-60,-26 0,-26Q66,-24 62,4Q54,26 0,24Q-40,22 -38,4Q-30,-10 0,-10Q26,-8 22,4"/></g>`).join('') + `<g class="sway s2">${A.wave(520,'#0f6f80',14,180)}</g>` +
+  [[500,560],[330,590],[670,590],[170,625],[830,625],[415,655],[585,655],[260,690],[740,690],[120,735],[500,745],[370,762],[640,762]].map(([x,y],i)=>`<g data-count="${i}" role="button" tabindex="0" aria-label="배 세기" transform="translate(${x} ${y})"><circle cy="-20" r="52" fill="#fff" opacity="0"/><g>${A.mini(0,0,1.65,C.red,'#fff4dc')}</g><text y="-34" text-anchor="middle" font-size="38" font-family="Jua" fill="${C.red2}"></text></g>`).join(''),
+last: () => A.grad('#4a4a86','#ffb27a',1000,800) + [...Array(22)].map((_,i)=>A.star(rnd(i)*1000,24+rnd(i+80)*260,5+i%3*2)).join('') + A.star(500,140,44,'#fff6c9') + `<circle cx="500" cy="430" r="110" fill="#ffe2a0"/>` + A.isle(-60,440,420,120,'#6c5d8c','#5c4e7c') + A.isle(660,440,420,100,'#6c5d8c','#5c4e7c') + A.sea(430,['#c98a86','#8b7596']) + `<path d="M430,470h140M400,510h200M450,550h100" stroke="#ffe2a0" stroke-width="10" stroke-linecap="round" opacity=".8"/>` +
+  bob(`<g transform="translate(500 640) scale(1.75)">${A.ship({txt:'',c:'#fff4dc',crew:A.person({x:-46,y:-96,s:.6,face:'calm',L:[-14,-74],R:[14,-74]})+A.person({x:14,y:-96,s:.6,face:'calm',L:[-14,-74],R:[14,-74]})+A.person({x:74,y:-96,s:.6,face:'calm',L:[-14,-74],R:[14,-74]})})}</g>`) + `<g class="sway">${A.wave(676,'#5c5a88',14,170)}</g><g class="sway s1">${A.wave(738,'#454673',16,200)}</g>` +
+  [[210,640],[800,655],[330,745],[690,750]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-26,0Q0,14 26,0L18,14H-18Z" fill="#fff"/><path d="M-14,0V-30H14V0Z" fill="#ffd76a"/><circle cy="-16" r="26" fill="#ffd76a" opacity=".25"/></g>`).join(''),
+today: () => A.grad('#7fcdea','#e6f7f4',1000,800) + A.cloud(210,130,1.2) + A.cloud(830,170,1.1) + A.isle(180,470,640,230,'#8cc7a2','#74b48e') + `<path d="M0,470h110v-200h90v200zM800,470v-240h100v80h100v160z" fill="#b8cdd6"/>${[0,1,2,3,4].map(i=>`<path d="M126,${296+i*34}h48M820,${256+i*42}h60" stroke="#e9f4f7" stroke-width="13"/>`).join('')}<path d="M-10,470H1010V810H-10Z" fill="#e8dcc4"/><path d="M-10,640H1010V810H-10Z" fill="#d6c7a8"/>` +
+  `<path d="M340,640H660V590H340Z" fill="#8f9aa0"/><path d="M380,590H620L604,372H396Z" fill="#aab4b9"/><path d="M540,590H620L604,372H548Z" fill="#8f9aa0"/><text x="484" y="450" text-anchor="middle" font-size="44" font-family="Jua" fill="#48545a">이순신</text><text x="484" y="500" text-anchor="middle" font-size="44" font-family="Jua" fill="#48545a">장군</text>` +
+  `<g>${bronze(A.person({x:500,y:376,s:1.3,look:'yi',coat:'#5f8577',coat2:'#4b6d61',L:[-52,-50],R:[56,-60],face:'smile',extra:`<path d="M62,-90V6" stroke="#c9b36a" stroke-width="10" stroke-linecap="round"/><path d="M50,-66h24" stroke="#8d7a3c" stroke-width="8" stroke-linecap="round"/>`}))}</g>` + `<g transform="translate(478 618)">${bronze(A.turtle({s:.42}))}</g>` +
+  A.person({x:195,y:750,s:1.25,look:'girl',coat:C.gold,coat2:C.gold2,L:[-62,-150],R:[62,-150],face:'happy'}) + A.person({x:355,y:765,s:1.15,look:'boy',coat:C.blue,coat2:C.blue2,L:[-54,-60],R:[64,-150],face:'happy'}) + A.person({x:690,y:765,s:1.15,look:'girl',coat:'#f08a9b',coat2:'#d86f82',L:[-64,-150],R:[54,-60],face:'happy'}) + A.person({x:845,y:750,s:1.25,look:'boy',coat:C.green,coat2:C.green2,L:[-62,-150],R:[62,-150],face:'happy'}),
+color: () => `<rect width="1000" height="800" fill="#fff"/><g stroke="${C.line}" stroke-width="6"><path data-paint="sun" role="button" tabindex="0" aria-label="해 색칠하기" d="M170,70a80,80 0 1 0 .1,0Z" fill="#fff"/><path data-paint="cloud" role="button" tabindex="0" aria-label="구름 색칠하기" d="M600,190Q580,140 636,136Q654,84 710,98Q750,60 796,104Q850,100 848,150Q870,190 826,194H630Q606,198 600,190Z" fill="#fff"/></g><path data-paint="sea" role="button" tabindex="0" aria-label="바다 색칠하기" d="M-20,560q62,-44 125,0t125,0t125,0t125,0t125,0t125,0t125,0t125,0t125,0V820H-20Z" fill="#fff" stroke="${C.line}" stroke-width="6"/>${A.turtle({x:470,y:590,s:1.38,paint:1})}`
+};
+
+/* ---------- 이야기 ---------- */
+const P = [
+{ id:'cover', c:'#d63e29', dark:1, h:'바다를 지킨 이순신', t:['거북선을 타고 바다를 지킨, 용감한 장군님 이야기예요.'], after:`<button class="go" id="open" style="background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #c08d10">책 펼치기</button>` },
+{ id:'boy', c:'#e6f4c8', h:'장군 놀이가 제일 좋아!', t:['아주 먼 옛날, 서울에 순신이라는 아이가 살았어요.','순신이는 나무를 깎아 화살을 만들었어요.','친구들과 장군 놀이를 할 때가 가장 신났지요!'], ask:'너는 무슨 놀이가 제일 좋아?' },
+{ id:'fall', c:'#fdeec2', h:'쿵! 말에서 떨어졌어요', t:['어른이 된 순신은 군인이 되는 시험을 보았어요.','그런데 달리던 말이 휘청, 쿵! 다리를 다쳤어요.','순신은 버드나무 가지로 다리를 묶고 다시 벌떡 일어났어요.'], ask:'넘어졌다가 다시 일어난 적 있니?' },
+{ id:'archery', c:'#d5eef6', h:'다시, 또다시!', t:['시험에 떨어졌지만 그만두지 않았어요.','네 해 동안 활을 쏘고, 또 말을 탔어요.','그리고 마침내 합격! 나라를 지키는 군인이 되었어요.'], after:`<button class="go" id="shoot">화살 쏘기</button>` },
+{ id:'turtle', c:'#0f6f80', dark:1, h:'거북선을 만들었어요', t:['바다를 지키는 장군이 된 이순신은 특별한 배를 준비했어요.','거북이를 닮은 배, 거북선이에요!'], after:`<div class="say" aria-live="polite">노란 동그라미를 눌러 봐!</div>` },
+{ id:'war', c:'#f4d3c1', h:'배들이 몰려와요', t:['어느 날, 바다 건너에서 아주 많은 배가 쳐들어왔어요.','사람들은 무서워서 덜덜 떨었어요.','“걱정 마세요. 우리가 바다를 지킬게요!”','이순신 장군이 앞으로 나섰어요.'] },
+{ id:'film', c:'#0a4656', dark:1, h:'거북선이 나가신다!', t:['둥둥둥! 북소리가 울려요.','거북선이 나가는 모습을 만화로 볼까요?'], ask:'영상 가운데를 눌러 줘!' },
+{ id:'crane', c:'#ffe08a', h:'날개를 펼쳐라!', t:['한산도 앞바다에서 장군이 외쳤어요.','“학처럼 날개를 펼쳐라!”','배들이 커다란 새의 날개처럼 빙 둘러섰어요. 그리고 크게 이겼어요!'], after:`<button class="go" id="spread">날개 펼치기</button>` },
+{ id:'diary', c:'#20386c', dark:1, h:'장군님의 일기', t:['바쁜 날에도 장군은 일기를 썼어요.','바람이 많이 분 날도, 어머니가 보고 싶은 날도 썼지요.','씩씩한 장군님도 엄마가 보고 싶었대요.'], ask:'오늘 일기에는 무엇을 쓰고 싶어?' },
+{ id:'thirteen', c:'#fbe3b4', h:'우리 배는 열세 척', t:['이번에는 적의 배가 백 척도 넘었어요. 우리 배는 겨우 열세 척!','하지만 장군은 포기하지 않았어요.','빙글빙글 물살이 빠른 바다에서 용감하게 싸워 이겼어요.'], after:`<div class="say" id="count" aria-live="polite">빨간 배를 하나씩 눌러서 세어 볼까?</div>` },
+{ id:'last', c:'#494a7c', dark:1, h:'별이 된 장군님', t:['마지막 큰 싸움에서, 장군님은 그만 세상을 떠났어요.','모두 엉엉 울었어요.','하지만 장군님이 지킨 바다에는 다시 평화가 찾아왔어요.'] },
+{ id:'today', c:'#d9f0ea', h:'고맙습니다, 장군님!', t:['지금도 서울 광화문 광장에 가면 이순신 장군을 만날 수 있어요.','힘들어도 다시 일어나고, 모두를 지켜 준 장군님.','고맙습니다!'], ask:'너는 누구를 지켜 주고 싶어?' },
+{ id:'color', c:'#ffd45e', h:'나만의 거북선', t:['색을 고르고, 그림을 눌러 칠해요.'], after:`<div class="pal" id="pal"></div><button class="go" id="wipe">새로 칠하기</button>` },
+{ id:'quiz', c:'#2b97a3', quiz:1 },
+{ id:'grownups', c:'#fff7e4', adult:1 }];
+
+const play = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#d63e29"/><path d="M14 10l13 8-13 8z" fill="#fff"/></svg>`;
+const V = [['DeHbWgFDqs8','이순신: 학익진, 거북선! (씽씽똑똑위인)'],['LYg_NMAuMkw','[누리동화] 이순신 장군, 거북선'],['iaCQRgmsbXY','키즈토리 ‘나타났다 이순신’ 동요와 동화'],['EQiLoYNveCg','[오디오동화] 바다의 신, 이순신'],['ZAjXZL9xQ2c','역사인물송: 이순신, 거북선으로 바다를 지키다']];
+const adult = `<div><h2>어른이 함께 보는 쪽</h2>
+<div class="cols"><section><h3>같이 보면 좋은 영상</h3><ul class="vid">${V.map(([k,t])=>`<li><a href="https://www.youtube.com/watch?v=${k}" target="_blank" rel="noopener">${play}<span>${t}</span></a></li>`).join('')}</ul><p><small>유튜브로 이동합니다. 제목을 보고 골랐으니, 아이에게 보여 주기 전에 먼저 한번 확인해 주세요.</small></p></section>
+<section><h3>직접 보러 갈 곳</h3><ul><li><b>충무공이야기</b> (서울 광화문광장 지하 2층). 거북선 모형 안에 들어가 보고, 노 젓기와 학익진 퍼즐을 해 볼 수 있어요. 월요일은 쉽니다. <a href="https://mediahub.seoul.go.kr/archives/2017876" target="_blank" rel="noopener">서울시 안내 기사</a></li><li><b>현충사</b> (충남 아산). 진짜 『난중일기』를 보관하는 곳이에요.</li></ul><p><small>운영 시간은 바뀔 수 있으니 가기 전에 확인해 주세요.</small></p>
+<h3>이렇게 읽어 주세요</h3><ul><li>한 번에 다 읽지 않아도 괜찮아요. 하루에 서너 장이면 충분해요.</li><li>색깔 글씨 질문에는 정답이 없어요. 아이의 말을 끝까지 들어 주세요.</li><li>‘별이 된 장군님’에서 아이가 슬퍼하면 “슬펐구나” 하고 먼저 안아 주세요.</li></ul></section></div>
+<h3>이야기 속 진짜 역사</h3><div class="cols"><ul>
+<li><b>1545년</b> 서울 건천동(지금의 중구 인현동 부근)에서 태어났어요. 나무로 화살을 깎아 놀았다는 이야기는 『징비록』에 나와요.</li>
+<li><b>1572년</b> 무과 시험에서 말에서 떨어져 왼쪽 다리를 다쳤고, <b>1576년</b>에 합격했어요.</li>
+<li><b>1592년</b> 임진왜란 때 일본군이 쳐들어왔어요. 거북선은 그해 사천 해전에 처음 나갔어요.</li>
+<li><b>1592년 한산도</b> 학익진으로 적선 73척 가운데 59척을 물리쳤어요.</li></ul><ul>
+<li><b>1597년 명량</b> 13척(12척이라는 기록도 있어요)으로 적선 133척과 싸워 이겼어요.</li>
+<li><b>1598년 노량</b> 물러가는 적과 싸우다 총탄에 맞아 세상을 떠났어요.</li>
+<li><b>난중일기</b> 1592년부터 1598년까지 쓴 일기로, 국보이자 2013년 유네스코 세계기록유산이에요.</li>
+<li><b>거북선</b> 정확한 모습은 다 알려지지 않았어요. 등이 철로 덮였는지도 확실하지 않아, 이 책에는 기록에 있는 용머리, 등 위의 침, 대포 구멍만 그렸어요.</li></ul></div>
+<p style="margin-top:1em"><small>큰따옴표 속 말과 그림 속 표정은 아이를 위해 상상해서 꾸몄어요. 읽어 주는 목소리는 AI로 만든 음성이에요(Supertonic 3). 참고: 한국민족문화대백과사전 <a href="https://encykorea.aks.ac.kr/Article/E0044900" target="_blank" rel="noopener">이순신</a>, <a href="https://encykorea.aks.ac.kr/Article/E0001833" target="_blank" rel="noopener">거북선</a>, <a href="https://encykorea.aks.ac.kr/Article/E0011715" target="_blank" rel="noopener">난중일기</a>, <a href="https://www.dailian.co.kr/news/view/1666824/" target="_blank" rel="noopener">무과 낙마 이야기</a>, <a href="https://mediahub.seoul.go.kr/archives/2016775" target="_blank" rel="noopener">난중일기 속 어머니</a></small></p></div>`;
+
+const book = $('#book');
+book.innerHTML = P.map((p, i) => p.adult ? `<section class="page adult" id="${p.id}" style="--c:${p.c}">${adult}</section>` : p.quiz ? `<section class="page quiz" id="${p.id}" style="--c:${p.c}"><div class="txt dark" id="qbox"></div></section>` :
+ `<section class="page ${p.id}" id="${p.id}" style="--c:${p.c}"><div class="pic">${p.id === 'film' ? `<video id="film-v" controls playsinline preload="metadata" poster="film.jpg" src="film.mp4" aria-label="거북선 만화 영상"></video>` : svg(scene[p.id](), p.h)}</div>
+ <div class="txt ${p.dark ? 'dark' : ''}">${i ? `<h2>${p.h}</h2>` : `<h1>${p.h}</h1>`}${p.t.map(t => `<p class="r">${t}</p>`).join('')}${p.ask ? `<p class="r ask">${p.ask}</p>` : ''}${p.after || ''}</div></section>`).join('');
+
+/* ---------- 넘기기 ---------- */
+const pages = [...book.children]; let cur = -1;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go = (i, quick) => { i = Math.max(0, Math.min(pages.length - 1, i)); book.scrollTo({ left: i*book.clientWidth, behavior: quick || calm ? 'instant' : 'smooth' }); };
+const setPage = i => { if (i === cur) return; cur = i; hush(); pages.forEach((p, k) => { p.classList.toggle('on', k === i); p.inert = k !== i; });
+  $('#num').textContent = `${i + 1} / ${pages.length}`; $('#prev').disabled = i === 0; $('#next').disabled = i === pages.length - 1; $('#rate').style.visibility = $('#read').style.visibility = P[i].adult ? 'hidden' : '';
+  if (P[i].id !== 'film') $('#film-v').pause(); try { history.replaceState(null, '', '#' + P[i].id); } catch {} };
+const au = new Audio(); let run = 0; // 문장마다 미리 만들어 둔 목소리(voice.js)를 튼다
+const label = t => { $('#read span').textContent = t; };
+function hush() { run++; au.onended = null; au.pause(); document.querySelectorAll('.now').forEach(e => e.classList.remove('now')); label('읽어 주기'); }
+const clips = {}, clip = t => clips[t] ||= URL.createObjectURL(new Blob([Uint8Array.from(atob(VOICE[t]), c => c.charCodeAt(0))], { type:'audio/mpeg' }));
+const speak = (text, done) => { const t = text.trim(); if (!VOICE[t]) return done?.(); const me = run; au.onended = () => { if (me === run) done?.(); }; au.onerror = () => { if (me === run) fail(); }; au.src = clip(t); au.play().catch(e => { if (me === run && e.name !== 'AbortError') fail(); }); };
+const fail = () => { hush(); label('소리를 못 틀었어요'); const me = run; setTimeout(() => { if (me === run) label('읽어 주기'); }, 2600); };
+$('#read').onclick = () => { if ($('#read span').textContent === '멈추기') return hush(); hush(); $('#film-v').pause();
+  const me = run, els = [...pages[cur].querySelectorAll('h1,h2,.r')]; label('멈추기');
+  const step = k => { if (me !== run) return; els.forEach(e => e.classList.remove('now')); if (k >= els.length) return hush(); const e = els[k]; if (!/^H/.test(e.tagName)) e.classList.add('now'); e.scrollIntoView({ block:'nearest', inline:'nearest' }); speak(e.textContent, () => setTimeout(step, 350, k + 1)); }; step(0); };
+$('#film-v').addEventListener('play', () => hush());
+/* ---------- 읽는 속도 ---------- */
+const RATES = [['아주 느리게',.6],['느리게',.75],['보통',.87],['빠르게',1]]; let speed = 1; try { const v = localStorage.getItem('book-rate'); if (v !== null && RATES[v]) speed = +v; } catch {}
+document.body.insertAdjacentHTML('beforeend', '<button id="rate"></button>');
+const setRate = () => { au.defaultPlaybackRate = au.playbackRate = RATES[speed][1]; $('#rate').textContent = '속도: ' + RATES[speed][0]; $('#rate').setAttribute('aria-label', '읽는 속도 ' + RATES[speed][0] + ', 눌러서 바꾸기'); }; setRate();
+$('#rate').onclick = () => { speed = (speed + 1) % RATES.length; setRate(); try { localStorage.setItem('book-rate', speed); } catch {} if (au.paused) { hush(); speak(pages[cur].querySelector('h1,h2,.r').textContent); } };
+let tick; book.addEventListener('scroll', () => { clearTimeout(tick); tick = setTimeout(() => setPage(Math.round(book.scrollLeft/book.clientWidth)), 90); });
+$('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1); $('#open').onclick = () => go(1);
+addEventListener('keydown', e => { if (e.target.closest?.('video')) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[role],path[role]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles:true })); } });
+const bigger = new ResizeObserver(() => { if (cur >= 0) go(cur, true); }); bigger.observe(book);
+const fromHash = () => Math.max(0, P.findIndex(p => '#' + p.id === location.hash));
+addEventListener('hashchange', () => go(fromHash()));
+
+/* ---------- 눌러 보기 ---------- */
+const pop = el => { el.classList.remove('pop'); el.getBoundingClientRect(); el.classList.add('pop'); };
+$('#turtle').addEventListener('click', e => { const h = e.target.closest('[data-say]'); if (!h) return; pop(h); $('#turtle .say').textContent = h.dataset.say; hush(); speak(h.dataset.say); });
+let shots = 0, flying = 0; const spots = [[835,480],[818,455],[852,505],[822,512],[850,450]];
+$('#shoot').onclick = async () => { if (flying) return; flying = 1; const a = $('#arrow'), [x, y] = spots[shots % 5]; if (shots % 5 === 0) $('#stuck').innerHTML = '';
+  const t0 = performance.now(), D = calm ? 1 : 520; await new Promise(r => { const f = t => { const k = Math.min(1, Math.max(0, t - t0)/D); a.setAttribute('transform', `translate(${410 + (x - 66 - 410)*k} ${540 + (y - 540)*k - Math.sin(k*Math.PI)*70}) rotate(${-14 + 26*k})`); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
+  $('#stuck').insertAdjacentHTML('beforeend', arrow(x - 56, y).replace('<path d="M44,-10L66,0L44,10Z" fill="#55606b"/>', '')); a.setAttribute('opacity', 0); $('#cheer').setAttribute('opacity', 1); shots++;
+  setTimeout(() => { a.setAttribute('opacity', 1); a.setAttribute('transform', 'translate(410 540)'); $('#cheer').setAttribute('opacity', 0); flying = 0; }, 900); };
+let open = false; const fleet = [...document.querySelectorAll('.mv')]; const home = fleet.map(g => g.style.transform);
+$('#spread').onclick = e => { open = !open; fleet.forEach((g, i) => g.style.transform = open ? `translate(${g.dataset.x}px,${g.dataset.y}px)` : home[i]); $('#wing').setAttribute('opacity', open ? 1 : 0); e.target.textContent = open ? '다시 한 줄로' : '날개 펼치기'; };
+const NUM = ['하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열','열하나','열둘','열셋']; let cnt = 0;
+$('#thirteen').addEventListener('click', e => { const g = e.target.closest('[data-count]'); if (!g) return; if (cnt === 13) { cnt = 0; document.querySelectorAll('[data-count] text').forEach(t => t.textContent = ''); }
+  const t = g.querySelector('text'); if (t.textContent) return; t.textContent = ++cnt; pop(g.children[1]); const s = cnt === 13 ? '열셋! 모두 열세 척이에요. 참 잘했어요!' : NUM[cnt - 1] + '!'; $('#count').textContent = s; hush(); speak(s); });
+
+/* ---------- 색칠 ---------- */
+const COL = [['빨강','#e2452f'],['주황','#ff9b3d'],['노랑','#ffd43b'],['초록','#4fae6f'],['하늘','#6cc7e8'],['파랑','#2467a8'],['보라','#8f6cc0'],['분홍','#f59ab0'],['밤색','#a9673f'],['하양','#ffffff']];
+let ink = COL[0][1], art = {}; try { art = JSON.parse(localStorage.getItem('yi-color') || '{}') || {}; } catch {}
+const paint = () => document.querySelectorAll('#color [data-paint]').forEach(e => { const c = art[e.dataset.paint] || '#ffffff'; e.setAttribute('fill', COL.some(k => k[1] === c) ? c : '#ffffff'); });
+const save = () => { try { localStorage.setItem('yi-color', JSON.stringify(art)); } catch {} paint(); };
+$('#pal').innerHTML = COL.map(([n, c]) => `<button aria-label="${n}" data-c="${c}" aria-pressed="${c === ink}" style="background:${c}"></button>`).join('');
+$('#pal').onclick = e => { const b = e.target.closest('button'); if (!b) return; ink = b.dataset.c; for (const k of $('#pal').children) k.setAttribute('aria-pressed', k === b); };
+$('#color').addEventListener('click', e => { const g = e.target.closest('[data-paint]'); if (g) { art[g.dataset.paint] = ink; save(); } });
+$('#wipe').onclick = () => { art = {}; save(); }; paint();
+
+/* ---------- 퀴즈 ---------- */
+const pic = (b, vb) => `<svg viewBox="${vb}" aria-hidden="true">${b}</svg>`;
+const Q = [
+ { q:'이순신 장군이 만든 배는 어떤 동물을 닮았을까?', a:1, yes:'딩동댕! 거북이를 닮은 거북선이에요.', o:[['토끼', pic(`<ellipse cx="82" cy="40" rx="13" ry="36" fill="#f1ecf7"/><ellipse cx="118" cy="40" rx="13" ry="36" fill="#f1ecf7"/><ellipse cx="82" cy="44" rx="6" ry="24" fill="#f59ab0"/><ellipse cx="118" cy="44" rx="6" ry="24" fill="#f59ab0"/><circle cx="100" cy="100" r="44" fill="#f1ecf7"/><circle cx="84" cy="94" r="5"/><circle cx="116" cy="94" r="5"/><path d="M94,108h12l-6,8Z" fill="#f59ab0"/>`,'0 0 200 150')],
+  ['거북이', pic(`<ellipse cx="60" cy="122" rx="16" ry="12" fill="#5bb37a"/><ellipse cx="125" cy="122" rx="16" ry="12" fill="#5bb37a"/><circle cx="168" cy="82" r="22" fill="#5bb37a"/><circle cx="175" cy="77" r="4"/><path d="M168,92q8,5 14,-1" fill="none" stroke="#2b2a33" stroke-width="3"/><path d="M28,116Q34,32 92,32Q150,32 156,116Z" fill="#2c7a4c"/><path d="M78,56h28l12,20l-12,20h-28l-12,-20Z" fill="#6fc08c"/>`,'0 0 200 150')],
+  ['코끼리', pic(`<ellipse cx="50" cy="74" rx="34" ry="42" fill="#8fa3b5"/><ellipse cx="150" cy="74" rx="34" ry="42" fill="#8fa3b5"/><circle cx="100" cy="72" r="46" fill="#a9bccb"/><path d="M100,84Q102,120 126,132" stroke="#a9bccb" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="84" cy="64" r="5"/><circle cx="116" cy="64" r="5"/>`,'0 0 200 150')]] },
+ { q:'배들이 어떤 새의 날개처럼 늘어섰을까?', a:0, yes:'맞았어요! 학처럼 날개를 펼쳤어요.', o:[['학', pic(`<path d="M96,92Q40,84 14,30Q60,50 100,62Q140,50 186,30Q160,84 104,92L100,138Z" fill="#dfeaf0"/><path d="M14,30Q22,62 50,80L46,56ZM186,30Q178,62 150,80L154,56Z" fill="#2b2a33"/><path d="M96,70V34H104V70Z" fill="#dfeaf0"/><circle cx="100" cy="32" r="12" fill="#dfeaf0"/><path d="M89,28Q100,12 111,28Z" fill="#e2452f"/><path d="M96,22L100,2L104,22Z" fill="#e59a1c"/>`,'0 0 200 150')],
+  ['병아리', pic(`<circle cx="100" cy="92" r="46" fill="#ffd43b"/><circle cx="100" cy="50" r="30" fill="#ffd43b"/><circle cx="90" cy="46" r="4"/><circle cx="110" cy="46" r="4"/><path d="M92,56h16l-8,10Z" fill="#e59a1c"/><path d="M86,136v10M114,136v10" stroke="#e59a1c" stroke-width="6"/>`,'0 0 200 150')],
+  ['펭귄', pic(`<ellipse cx="100" cy="80" rx="46" ry="62" fill="#33415c"/><ellipse cx="100" cy="92" rx="30" ry="46" fill="#fff"/><circle cx="88" cy="46" r="8" fill="#fff"/><circle cx="112" cy="46" r="8" fill="#fff"/><circle cx="89" cy="47" r="4"/><circle cx="111" cy="47" r="4"/><path d="M92,56h16l-8,10Z" fill="#ff9b3d"/><path d="M74,142h22M104,142h22" stroke="#ff9b3d" stroke-width="8" stroke-linecap="round"/>`,'0 0 200 150')]] },
+ { q:'장군님이 꾸준히 쓴 것은 무엇일까?', a:2, yes:'정답! 일기를 썼어요. 그 일기의 이름은 난중일기예요.', o:[['노래', pic(`<path d="M76,112V34L140,22V98" fill="none" stroke="#8f6cc0" stroke-width="10"/><ellipse cx="62" cy="114" rx="19" ry="14" fill="#8f6cc0"/><ellipse cx="126" cy="100" rx="19" ry="14" fill="#8f6cc0"/>`,'0 0 200 150')],
+  ['요리책', pic(`<path d="M50,70h100l-8,52q-42,16 -84,0Z" fill="#e2452f"/><ellipse cx="100" cy="70" rx="52" ry="14" fill="#ffd9b8"/><path d="M80,46q-10,-14 0,-26M102,44q-10,-14 0,-26M124,46q-10,-14 0,-26" fill="none" stroke="#9fb2bd" stroke-width="6" stroke-linecap="round"/>`,'0 0 200 150')],
+  ['일기', pic(`<path d="M20,34Q60,18 100,36Q140,18 180,34V122Q140,108 100,124Q60,108 20,122Z" fill="#fff4dc" stroke="#b9733a" stroke-width="6"/><path d="M100,36V124" stroke="#b9733a" stroke-width="5"/><path d="M42,48v52M60,46v52M78,48v54M122,48v54M140,46v52" stroke="#4b4354" stroke-width="5" stroke-dasharray="9 6"/><path d="M150,100L186,30" stroke="#8d5128" stroke-width="8" stroke-linecap="round"/><path d="M143,114l4,-20l12,6Z"/>`,'0 0 200 150')]] }];
+let qi = 0;
+const quiz = () => { if (qi >= Q.length) { $('#qbox').innerHTML = `<h2>와, 다 맞혔어요!</h2><p class="r">이제 너도 이순신 장군 박사님이야.</p><svg viewBox="0 0 700 300" style="width:100%;max-height:46vh" aria-hidden="true">${A.person({x:350,y:285,s:1.15,look:'yi',coat:C.red,coat2:C.red2,L:[-66,-150],R:[66,-150]})}${A.person({x:170,y:285,look:'girl',coat:C.gold,coat2:C.gold2,L:[-60,-150],R:[60,-150],face:'happy'})}${A.person({x:530,y:285,look:'boy',L:[-60,-150],R:[60,-150],face:'happy'})}${[[60,60],[260,40],[440,50],[640,70],[90,180],[620,190]].map(([x,y])=>A.star(x,y,20,C.gold)).join('')}</svg><button class="go" id="again">다시 풀기</button>`; $('#again').onclick = () => { qi = 0; quiz(); }; return; }
+  const q = Q[qi]; $('#qbox').innerHTML = `<h2>${q.q}</h2><div class="opts">${q.o.map(([n, s], i) => `<button data-i="${i}" style="color:var(--ink)">${s}<span class="r">${n}</span></button>`).join('')}</div><div class="say" aria-live="polite">그림을 눌러 봐!</div><button class="go" id="qn" hidden>다음</button>`;
+  $('#qbox .opts').onclick = e => { const b = e.target.closest('button'); if (!b || !$('#qn').hidden) return; const ok = +b.dataset.i === q.a; b.classList.add(ok ? 'yes' : 'no'); const s = ok ? q.yes : '음, 다시 한번 생각해 볼까?'; $('#qbox .say').textContent = s; hush(); speak(s); if (ok) $('#qn').hidden = false; };
+  $('#qn').onclick = () => { qi++; hush(); quiz(); }; };
+quiz();
+
+const first = fromHash(); setPage(first); go(first, true);
+document.fonts?.ready.then(() => go(cur, true));
+}
+</script><style>.page.adult>div{padding-top:76px}#shelf{position:fixed;top:12px;left:12px;z-index:4;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#2b2438;font:18px Jua,sans-serif;text-decoration:none;box-shadow:0 3px 0 #0003}#shelf:focus-visible{outline:4px solid #e8452c}</style>
+<script>document.body.insertAdjacentHTML('beforeend', '<a id="shelf" href="../">책장으로</a>')</script>
+</body></html>
