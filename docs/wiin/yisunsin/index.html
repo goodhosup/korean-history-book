@@ -33,6 +33,7 @@ nav button[disabled]{opacity:.3;cursor:default}
 nav svg{width:26px;height:26px;flex:none}
 #read{background:#fff}#num{min-width:4em;text-align:center}
 .mid{display:flex;align-items:center;gap:6px}
+@media(max-width:480px){.quiz .txt{padding-top:70px!important}}#rate{position:fixed;top:12px;right:12px;z-index:4;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:var(--ink);font-size:18px;box-shadow:0 3px 0 #0003}
 .hot,[data-count],[data-paint]{cursor:pointer}
 g:focus:not(:focus-visible),path:focus:not(:focus-visible){outline:none}
 .hot:focus-visible,[data-count]:focus-visible,[data-paint]:focus-visible{outline-offset:0}
@@ -194,7 +195,7 @@ const pages = [...book.children]; let cur = -1;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const go = (i, quick) => { i = Math.max(0, Math.min(pages.length - 1, i)); book.scrollTo({ left: i*book.clientWidth, behavior: quick || calm ? 'instant' : 'smooth' }); };
 const setPage = i => { if (i === cur) return; cur = i; hush(); pages.forEach((p, k) => { p.classList.toggle('on', k === i); p.inert = k !== i; });
-  $('#num').textContent = `${i + 1} / ${pages.length}`; $('#prev').disabled = i === 0; $('#next').disabled = i === pages.length - 1; $('#read').style.visibility = P[i].adult ? 'hidden' : '';
+  $('#num').textContent = `${i + 1} / ${pages.length}`; $('#prev').disabled = i === 0; $('#next').disabled = i === pages.length - 1; $('#rate').style.visibility = $('#read').style.visibility = P[i].adult ? 'hidden' : '';
   if (P[i].id !== 'film') $('#film-v').pause(); try { history.replaceState(null, '', '#' + P[i].id); } catch {} };
 const au = new Audio(); let run = 0; // 문장마다 미리 만들어 둔 목소리(voice.js)를 튼다
 const label = t => { $('#read span').textContent = t; };
@@ -204,8 +205,13 @@ const speak = (text, done) => { const t = text.trim(); if (!VOICE[t]) return don
 const fail = () => { hush(); label('소리를 못 틀었어요'); const me = run; setTimeout(() => { if (me === run) label('읽어 주기'); }, 2600); };
 $('#read').onclick = () => { if ($('#read span').textContent === '멈추기') return hush(); hush(); $('#film-v').pause();
   const me = run, els = [...pages[cur].querySelectorAll('h1,h2,.r')]; label('멈추기');
-  const step = k => { if (me !== run) return; els.forEach(e => e.classList.remove('now')); if (k >= els.length) return hush(); const e = els[k]; if (!/^H/.test(e.tagName)) e.classList.add('now'); e.scrollIntoView({ block:'nearest', inline:'nearest' }); speak(e.textContent, () => setTimeout(step, 250, k + 1)); }; step(0); };
+  const step = k => { if (me !== run) return; els.forEach(e => e.classList.remove('now')); if (k >= els.length) return hush(); const e = els[k]; if (!/^H/.test(e.tagName)) e.classList.add('now'); e.scrollIntoView({ block:'nearest', inline:'nearest' }); speak(e.textContent, () => setTimeout(step, 350, k + 1)); }; step(0); };
 $('#film-v').addEventListener('play', () => hush());
+/* ---------- 읽는 속도 ---------- */
+const RATES = [['아주 느리게',.6],['느리게',.75],['보통',.87],['빠르게',1]]; let speed = 1; try { const v = localStorage.getItem('book-rate'); if (v !== null && RATES[v]) speed = +v; } catch {}
+document.body.insertAdjacentHTML('beforeend', '<button id="rate"></button>');
+const setRate = () => { au.defaultPlaybackRate = au.playbackRate = RATES[speed][1]; $('#rate').textContent = '속도: ' + RATES[speed][0]; $('#rate').setAttribute('aria-label', '읽는 속도 ' + RATES[speed][0] + ', 눌러서 바꾸기'); }; setRate();
+$('#rate').onclick = () => { speed = (speed + 1) % RATES.length; setRate(); try { localStorage.setItem('book-rate', speed); } catch {} if (au.paused) { hush(); speak(pages[cur].querySelector('h1,h2,.r').textContent); } };
 let tick; book.addEventListener('scroll', () => { clearTimeout(tick); tick = setTimeout(() => setPage(Math.round(book.scrollLeft/book.clientWidth)), 90); });
 $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1); $('#open').onclick = () => go(1);
 addEventListener('keydown', e => { if (e.target.closest?.('video')) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }

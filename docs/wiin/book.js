@@ -31,6 +31,7 @@ nav button[disabled]{opacity:.3;cursor:default}nav svg{width:26px;height:26px;fl
 .opts svg{width:100%;height:clamp(90px,26vh,220px)}.opts .yes{border-color:#3f9b63;background:#e2f5e6}.opts .no{opacity:.45}.say{min-height:3.2em;background:#fff;color:var(--ink);border-radius:20px;padding:.5em .8em;font-size:.9em;display:flex;align-items:center}
 .adult{display:block;overflow-y:auto;font:17px/1.7 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif}.adult>div{max-width:1080px;margin:auto;padding:clamp(24px,4vw,56px) clamp(16px,4vw,48px)}
 .adult h2,.adult h3{font-family:Jua,sans-serif;font-weight:400}.adult h3{font-size:24px;margin:1.4em 0 .4em;line-height:1.25}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.adult ul{padding-left:1.1em;margin:0}.adult li{margin:.45em 0}.adult a{color:#0b5c6c;text-underline-offset:3px}
+@media(max-width:480px){.quiz .txt{padding-top:70px!important}}#rate{position:fixed;top:12px;right:12px;z-index:4;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:var(--ink);font-size:18px;box-shadow:0 3px 0 #0003}#film.show~#rate{z-index:6;right:auto;left:14px;top:18px}
 #film{position:fixed;inset:0;background:#111;z-index:5;display:none}#film.show{display:block}#film .shot{position:absolute;inset:0 0 clamp(96px,14vh,150px);opacity:0;transition:opacity .9s;overflow:hidden}#film .shot.on{opacity:1}#film .shot>svg{width:100%;height:100%;transform:scale(var(--z0)) translate(var(--x0),0);transition:transform 16s linear}#film .shot.mv>svg{transform:scale(var(--z1)) translate(var(--x1),0)}
 #film .cap{position:absolute;left:0;right:0;bottom:0;padding:8px 20px;background:#111;color:#fff;text-align:center;font-size:clamp(20px,2.6vw,34px);line-height:1.4;height:clamp(96px,14vh,150px);display:flex;align-items:center;justify-content:center}
 #film button{position:absolute;top:14px;right:14px;min-height:52px;padding:0 22px;border-radius:99px;background:#fff;color:var(--ink);z-index:2}
@@ -71,13 +72,19 @@ const label = $('#read span');
 function hush() { run++; quiet(); document.querySelectorAll('.now').forEach(e => e.classList.remove('now')); label.textContent = '읽어 주기'; }
 $('#read').onclick = () => { if (label.textContent !== '읽어 주기') return hush(); hush(); const me = run, els = [...pages[cur].querySelectorAll('[data-v]')];
   if (!ready()) { label.textContent = '목소리 준비 중'; setTimeout(() => { if (me === run) { hush(); if (ready()) $('#read').click(); } }, 1500); return; }
-  label.textContent = '멈추기'; const step = k => { if (me !== run) return; els.forEach(e => e.classList.remove('now')); if (k >= els.length) return hush(); els[k].classList.add('now'); els[k].scrollIntoView({ block:'nearest', inline:'nearest' }); if (!say(els[k].textContent, () => step(k + 1))) step(k + 1); }; step(0); };
+  label.textContent = '멈추기'; const step = k => { if (me !== run) return; els.forEach(e => e.classList.remove('now')); if (k >= els.length) return hush(); els[k].classList.add('now'); els[k].scrollIntoView({ block:'nearest', inline:'nearest' }); if (!say(els[k].textContent, () => setTimeout(step, 350, k + 1))) step(k + 1); }; step(0); };
+
+/* ---------- 읽는 속도 ---------- */
+const RATES = [['아주 느리게',.6],['느리게',.75],['보통',.87],['빠르게',1]]; let speed = 1; try { const v = localStorage.getItem('book-rate'); if (v !== null && RATES[v]) speed = +v; } catch {}
+document.body.insertAdjacentHTML('beforeend', '<button id="rate"></button>');
+const setRate = () => { player.defaultPlaybackRate = player.playbackRate = RATES[speed][1]; $('#rate').textContent = '속도: ' + RATES[speed][0]; $('#rate').setAttribute('aria-label', '읽는 속도 ' + RATES[speed][0] + ', 눌러서 바꾸기'); }; setRate();
+$('#rate').onclick = () => { speed = (speed + 1) % RATES.length; setRate(); try { localStorage.setItem('book-rate', speed); } catch {} if (player.paused && !filming) { hush(); say(pages[cur].querySelector('[data-v]').textContent); } };
 
 /* ---------- 넘기기 ---------- */
 const book = $('#book'), pages = [...book.children], still = matchMedia('(prefers-reduced-motion:reduce)').matches; let cur = -1;
 const go = (i, quick) => { i = Math.max(0, Math.min(pages.length - 1, i)); book.scrollTo({ left:i*book.clientWidth, behavior:quick || still ? 'instant' : 'smooth' }); };
 const setPage = i => { if (i === cur) return; cur = i; hush(); $('.tag')?.remove(); pages.forEach((p, k) => { p.classList.toggle('on', k === i); p.inert = k !== i; });
-  $('#num').textContent = `${i + 1} / ${pages.length}`; $('#prev').disabled = !i; $('#next').disabled = i === pages.length - 1; $('#read').style.visibility = P[i].id === 'grownups' ? 'hidden' : ''; try { history.replaceState(null, '', '#' + P[i].id); } catch {} };
+  $('#num').textContent = `${i + 1} / ${pages.length}`; $('#prev').disabled = !i; $('#next').disabled = i === pages.length - 1; $('#rate').style.visibility = $('#read').style.visibility = P[i].id === 'grownups' ? 'hidden' : ''; try { history.replaceState(null, '', '#' + P[i].id); } catch {} };
 let tick; book.addEventListener('scroll', () => { clearTimeout(tick); tick = setTimeout(() => setPage(Math.round(book.scrollLeft/book.clientWidth)), 90); });
 $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1); $('#open').onclick = () => go(1);
 addEventListener('keydown', e => { if (filming) { if (e.key === 'Escape') stopFilm(); return; } if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
