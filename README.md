@@ -13,6 +13,7 @@ korean-history-book/
 └── docs/
     ├── index.md                # 머리말
     ├── 01-prehistory.md … 15-today.md
+    ├── wiin/                   # 위인 그림책 100권(5~6세용 웹 그림책, index.html이 책장)
     ├── appendix-timeline.md    # 한국사 연표
     └── appendix-references.md  # 참고 문헌
 ```
